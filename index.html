@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GS eFootball Tournament</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GS eFootball home"><span class="brand-ball">⚽</span><span>GS <b>eFOOTBALL</b><small>TOURNAMENT</small></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#register">Register</a>
+      <a href="#status">Check status</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ULTIMATE eFOOTBALL COMPETITION</p>
+        <h1>PLAY. COMPETE.<br><span>BE A CHAMPION.</span></h1>
+        <p>Secure your place in the GS eFootball Tournament. Register, pay your entry fee and get ready to compete.</p>
+        <a class="btn btn-primary" href="#register">REGISTER NOW</a>
+      </div>
+      <div class="hero-card">
+        <div class="trophy">🏆</div>
+        <p class="eyebrow">OFFICIAL ENTRY FEE</p>
+        <div class="price">KSh 100</div>
+        <p>One registration. One chance to become champion.</p>
+        <div class="hero-line"></div>
+        <p class="small">M-Pesa payment to <b>0797220119</b></p>
+      </div>
+    </section>
+
+    <section class="section" id="register">
+      <div class="section-heading">
+        <p class="eyebrow">JOIN THE COMPETITION</p>
+        <h2>Participant registration</h2>
+        <p>Enter your details and follow the payment instructions.</p>
+      </div>
+      <div class="form-card">
+        <form id="registrationForm">
+          <label for="playerName">Participant name</label>
+          <input id="playerName" name="playerName" type="text" placeholder="Enter your full name" maxlength="60" required>
+
+          <label for="phone">M-Pesa phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX or 01XXXXXXXX" required>
+          <p class="hint">Use the number you will pay from.</p>
+
+          <div class="payment-box">
+            <div><span class="payment-icon">📱</span><div><b>Registration fee: KSh 100</b><p>Send money to the tournament admin.</p></div></div>
+            <strong>0797220119</strong>
+          </div>
+          <label class="check-label"><input type="checkbox" id="paymentAcknowledged" required> I understand that I must pay KSh 100 and submit my M-Pesa transaction code.</label>
+          <button class="btn btn-primary full" type="submit">CONTINUE TO PAYMENT</button>
+          <p class="form-message" id="registrationMessage" role="status"></p>
+        </form>
+
+        <form id="referenceForm" class="hidden">
+          <div class="step-tag">NEXT STEP · PAYMENT REFERENCE</div>
+          <h3>Submit your M-Pesa code</h3>
+          <p id="paymentPrompt"></p>
+          <label for="mpesaRef">M-Pesa transaction code</label>
+          <input id="mpesaRef" type="text" placeholder="e.g. QAB12CD34E" maxlength="20" required>
+          <p class="hint">Your registration will remain pending until the admin verifies the payment.</p>
+          <button class="btn btn-primary full" type="submit">SUBMIT PAYMENT CODE</button>
+          <button class="btn btn-ghost full" id="backToDetails" type="button">BACK</button>
+          <p class="form-message" id="referenceMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section status-section" id="status">
+      <div class="section-heading">
+        <p class="eyebrow">REGISTRATION TRACKER</p>
+        <h2>Check your registration</h2>
+        <p>Enter the phone number used during registration.</p>
+      </div>
+      <div class="status-search">
+        <input id="statusPhone" type="tel" placeholder="Enter your phone number">
+        <button class="btn btn-primary" id="checkStatus">CHECK STATUS</button>
+      </div>
+      <div id="statusResult" aria-live="polite"></div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <div class="section-heading">
+        <p class="eyebrow">TOURNAMENT CONTROL</p>
+        <h2>Administrator</h2>
+        <p>Manage tournament capacity and verify participant payments.</p>
+      </div>
+      <div class="form-card admin-card" id="adminLoginCard">
+        <form id="adminLoginForm">
+          <label for="adminPin">Admin PIN</label>
+          <input id="adminPin" type="password" placeholder="Enter admin PIN" required>
+          <button class="btn btn-primary full" type="submit">ADMIN LOGIN</button>
+          <p class="form-message" id="adminLoginMessage" role="status"></p>
+        </form>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="admin-toolbar">
+          <div><span class="eyebrow">TOURNAMENT CAPACITY</span><h3>Registration settings</h3></div>
+          <button class="btn btn-ghost" id="adminLogout">LOG OUT</button>
+        </div>
+        <div class="settings-row">
+          <label for="capacity">Maximum participants</label>
+          <select id="capacity"><option value="24">24 players</option><option value="32">32 players</option><option value="48">48 players</option></select>
+          <button class="btn btn-primary" id="saveCapacity">SAVE CAPACITY</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><span>Confirmed</span><b id="confirmedCount">0</b></div>
+          <div class="stat"><span>Pending</span><b id="pendingCount">0</b></div>
+          <div class="stat"><span>Collected</span><b id="totalCollected">KSh 0</b></div>
+          <div class="stat"><span>Places left</span><b id="placesLeft">24</b></div>
+        </div>
+        <div class="table-heading"><h3>Participant payments</h3><button class="btn btn-ghost" id="exportCsv">EXPORT CSV</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Player</th><th>Phone</th><th>M-Pesa code</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="participantsTable"><tr><td colspan="5" class="empty">No registrations yet.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint">Only approve a code after checking the actual M-Pesa transaction. Do not approve based only on a screenshot.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><b>GS eFootball Tournament</b><span>Play fair. Compete hard. Be a champion.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
